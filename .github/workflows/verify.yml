@@ -97,7 +97,10 @@ jobs:
           path: dsh-opencode-go
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
         with:
-          node-version-file: .nvmrc
+          # setup-node resolves `node-version-file` against the WORKSPACE root,
+          # not against `working-directory`, so the path has to include the
+          # checkout folder this job used.
+          node-version-file: dsh-opencode-go/.nvmrc
           cache: npm
           cache-dependency-path: dsh-opencode-go/package-lock.json
       - run: npm run check:install:pnpm -- "./dsh-opencode-go-$(node -p "require('./package.json').version").tgz"

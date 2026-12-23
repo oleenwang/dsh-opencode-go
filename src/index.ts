@@ -23,6 +23,7 @@ import { accountGateway, GoAccountHealth } from './host/accounts/health.ts'
 import { GoAnalyticsService } from './host/analytics.ts'
 import { installDshGoConsole } from './host/dsh-go/console.ts'
 import { installDshGoUsage } from './host/dsh-go/usage.ts'
+import { installGoProviderContract, type GoContractModel } from './host/provider-contract.ts'
 import { installRouteSync, PLUGIN_NAME, resolveGoApiKey } from './host/route-sync.ts'
 import { accountsOf, previewRefOf, PROFILE_ENTRY_ID, SETTINGS_NAMESPACE } from './shared/contracts.ts'
 import { ProxyTransport } from './host/transport.ts'
@@ -137,6 +138,37 @@ export function apply(ctx: Context, raw?: OpencodeGoConfig | LiveConfig): void {
     onRefresh: refreshPickers,
   })
   ctx.plugin(GoAnalyticsService, accountServiceOptions)
+  // Publish the shared provider contract once the data sources are ready.
+  ctx.inject(['opencodeGoUsage', 'opencodeGoAnalytics'], ready => {
+    const usage = ready.get('opencodeGoUsage') as Pick<GoUsageService, 'readAccount'>
+    const analytics = ready.get('opencodeGoAnalytics') as Pick<GoAnalyticsService, 'read'>
+    installGoProviderContract(ctx, {
+      config: current,
+      poolStatus: () => accountManager.readPool(),
+      readUsage: ref => usage.readAccount(ref),
+      readAnalytics: (ref, range, includeDays) => analytics.read({ accountRef: ref, range, includeDays }),
+      readCatalog: async () => {
+        const catalog = catalogs.forConfig(current())
+        const snapshot = catalog.peek()
+        // Only the cached listing is published; the contract never triggers its own request.
+        if (!snapshot) return []
+        const models: GoContractModel[] = [...snapshot.models].map(([id, model]) => ({
+          id,
+          name: model.name,
+          contextWindow: model.contextWindow,
+          maxTokens: model.maxTokens,
+          ...(model.price === undefined ? {} : { price: { input: model.price.input, output: model.price.output } }),
+          input: model.input,
+          ...(snapshot.details.get(id)?.deprecated === true ? { deprecated: true } : {}),
+        }))
+        for (const [id, reason] of snapshot.unavailable) {
+          models.push({ id, name: id, configurationMissing: true, note: reason })
+        }
+        return models
+      },
+      now: () => Date.now(),
+    })
+  })
   const priceOf = (modelId: string): SessionModelPrice | undefined => {
     const snapshot = catalogs.forConfig(current()).peek()
     const model = snapshot?.models.get(modelId)

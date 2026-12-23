@@ -101,6 +101,16 @@ Enable **Sidebar entry** in **Settings → OpenCode Go → Appearance → Sideba
 - **Less uploading in long chats**. Supported models can continue with just the new content. If a connection drops and the plugin can't tell whether the last request ran, it stops automatic retries to reduce the risk of duplicate charges.
 - **Clearer system instructions**. Headings and instructions added during a conversation now keep their paragraph breaks.
 
+## Shared provider kit
+
+This plugin also publishes itself through [`dsh-provider-kit`](https://github.com/oleenwang/dsh-provider-kit), the protocol-neutral contract that lets any DeepSeek Harness LLM provider describe itself once, so a shared hub can render every provider from the same vocabulary.
+
+The kit is an **optional peer dependency** (`dsh-provider-kit@^0.1.0`). The plugin reaches it through a lazy `import()`, never a static one, so a profile that has not installed the kit still boots this provider normally — it simply publishes no shared snapshot and logs a single informational line. Once the kit is available on a registry, the optional peer installs it automatically and the same code path starts publishing without any change here.
+
+The plugin registers a contract under the provider id `opencode-go` when it loads and withdraws it when it unloads. Everything it publishes is a fact the plugin already knows — nothing is computed for the kit's sake and no new HTTP call site is added: the account pool becomes account states and quota windows, the official usage history becomes usage series (with costs converted from 1e-8 USD units into dollars), and the model catalog becomes neutral catalog entries.
+
+The mapping degrades on purpose: known upstream refusals (a missing credential, an unsupported gateway, an account that no longer exists) degrade to an empty result, while unexpected failures are rethrown so the real problem stays visible.
+
 ## Further reading
 
 - [Context budget and replay usage](docs/context-budget.en.md): how `max_tokens` is estimated and clamped from replayed usage, the post-pruning 400001 failure analysis, and long-session troubleshooting ([简体中文](docs/context-budget.zh.md)).

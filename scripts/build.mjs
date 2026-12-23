@@ -42,7 +42,7 @@ async function compile(output) {
   const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'))
   await rm(output, { recursive: true, force: true })
   await mkdir(output, { recursive: true })
-  const hostExternals = ['@deepseek-ai/*', 'undici', '@opencode/ai', '@silvia-odwyer/photon-node']
+  const hostExternals = ['@deepseek-ai/*', 'undici', '@opencode/ai', '@silvia-odwyer/photon-node', 'dsh-provider-kit']
   const bundleOptions = { bundle: true, minify: true, legalComments: 'none' }
   await build({
     ...bundleOptions, keepNames: true, supported: { 'template-literal': false },

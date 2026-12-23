@@ -156,6 +156,7 @@
     }
   },
   "scripts": {
+    "verify:live": "node --import tsx scripts/verify-live-upstream.mjs",
     "compile": "node scripts/build.mjs",
     "prepare": "npm run compile",
     "check:dist": "node scripts/build.mjs --check",

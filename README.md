@@ -111,6 +111,16 @@ Headless 用户请参考[账号与默认模型配置示例](examples/headless.pa
 
 契约映射遵守降级策略：已知的上游拒绝（缺少凭据、不支持的网关、已不存在的账号）降级为空结果，未知失败照常抛出，以免把真实问题藏起来。
 
+## 真实上游验证
+
+要对着**真实**的 OpenCode Go 网关验证插件自己的适配器（真实模型目录、真实流式推理、真实工具调用、真实工具结果回传）：
+
+```sh
+OPENCODE_GO_API_KEY=oc_sk_... npm run verify:live
+```
+
+脚本只输出判定、事件计数与请求体形状摘要，不打印凭据、不保存会话正文。
+
 ## 延伸阅读
 
 - [上下文预算与回放用量](docs/context-budget.zh.md)：`max_tokens` 如何按回放 usage 估算与夹紧、修剪工具结果后的 400001 故障复盘与长会话排障（[English](docs/context-budget.en.md)）。

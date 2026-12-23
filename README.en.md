@@ -111,6 +111,19 @@ The plugin registers a contract under the provider id `opencode-go` when it load
 
 The mapping degrades on purpose: known upstream refusals (a missing credential, an unsupported gateway, an account that no longer exists) degrade to an empty result, while unexpected failures are rethrown so the real problem stays visible.
 
+## Live upstream verification
+
+To verify the plugin's own adapter against the **real** OpenCode Go gateway
+(real model catalog, real streaming inference, real tool call, real tool-result
+round trip):
+
+```sh
+OPENCODE_GO_API_KEY=oc_sk_... npm run verify:live
+```
+
+The script prints only verdicts, event counts and request-shape summaries — never
+credentials, never the conversation body.
+
 ## Further reading
 
 - [Context budget and replay usage](docs/context-budget.en.md): how `max_tokens` is estimated and clamped from replayed usage, the post-pruning 400001 failure analysis, and long-session troubleshooting ([简体中文](docs/context-budget.zh.md)).

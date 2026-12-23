@@ -2,7 +2,7 @@
 
 [简体中文](context-budget.zh.md)
 
-This document explains how `dsh-opencode-go` estimates prompt tokens and derives `max_tokens` for each request, why a long session can hit the upstream window limit after DSH prunes tool results, and what changed in the replay-anchor fix ([issue #185](https://github.com/Duskriver/dsh-opencode-go/issues/185)). It also covers recovery for a session that is already stuck.
+This document explains how `dsh-opencode-go` estimates prompt tokens and derives `max_tokens` for each request, why a long session can hit the upstream window limit after DSH prunes tool results, and what changed in the replay-anchor fix ([issue #185](https://github.com/oleenwang/dsh-opencode-go/issues/185)). It also covers recovery for a session that is already stuck.
 
 ## 1. Two numbers: estimated prompt and remaining output budget
 
@@ -89,4 +89,4 @@ With the fix `prompt + max_tokens ≈ 995,904`, matching the level of every earl
 
 - DeepSeek Harness discussion [#9434](https://github.com/deepseek-ai/deepseek-harness/discussions/9434): independent reproduction of the upstream 400 when `prompt_tokens + max_tokens > 2^20`, and a direct replay in which the same request body returns 200 once `max_tokens` is clamped to the remaining room.
 - OpenCode issues [#50761](https://github.com/anomalyco/opencode/issues/50761), [#43797](https://github.com/anomalyco/opencode/issues/43797), [#43751](https://github.com/anomalyco/opencode/issues/43751): route-dependent context/output limits on OpenCode Go and the 31-byte error body.
-- This repository's issue [#185](https://github.com/Duskriver/dsh-opencode-go/issues/185).
+- This repository's issue [#185](https://github.com/oleenwang/dsh-opencode-go/issues/185).

@@ -61,7 +61,7 @@ try {
     '--config.strict-peer-dependencies=false', '--store-dir', join(scratch, 'store'), tarball,
   ], consumer, env)
 
-  const manifestPath = join(consumer, 'node_modules/dsh-opencode-go/package.json')
+  const manifestPath = join(consumer, 'node_modules/@oleenwang/dsh-opencode-go/package.json')
   const manifest = JSON.parse(await readFile(manifestPath, 'utf8'))
   assert.ok(!Object.keys(manifest.optionalDependencies ?? {}).some(name => name === 'bun' || name.startsWith('@oven/bun-')))
   // Resolve import-only exports from the installed plugin's isolated pnpm tree.

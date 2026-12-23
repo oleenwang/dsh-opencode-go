@@ -11,7 +11,7 @@ import { SETTINGS_NAV_ROW_SELECTOR } from '../../src/client/settings/navigation.
 
 const LABEL = 'OpenCode Go'
 const DISPLAY_NAME = 'DSH OpenCode Go'
-const CARD_STYLE_SELECTOR = 'style[data-plugin-css="dsh-opencode-go/settings-models-entry"]'
+const CARD_STYLE_SELECTOR = 'style[data-plugin-css="@oleenwang/dsh-opencode-go/settings-models-entry"]'
 const COPY: SettingsModelsEntryCopy = {
   open: '配置 OpenCode 模型',
   hint: '账号、API Key、额度与模型开关都在 OpenCode Go 设置页管理。',
@@ -40,7 +40,7 @@ function renderInCard(component: () => ReactElement) {
   const view = render(createElement('li', null,
     createElement('button', {
       type: 'button',
-      'aria-label': `编辑 ${DISPLAY_NAME} (dsh-opencode-go)`,
+      'aria-label': `编辑 ${DISPLAY_NAME} (@oleenwang/dsh-opencode-go)`,
     }, '编辑'),
     createElement(component)))
   const card = view.container.querySelector('li') as HTMLElement

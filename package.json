@@ -1,17 +1,17 @@
 {
-  "name": "dsh-opencode-go",
-  "version": "0.7.6",
+  "name": "@oleenwang/dsh-opencode-go",
+  "version": "0.7.7",
   "description": "OpenCode Go model provider and settings UI for DeepSeek Harness",
   "icon": "assets/icon.png",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Duskriver/dsh-opencode-go.git"
+    "url": "git+https://github.com/oleenwang/dsh-opencode-go.git"
   },
-  "homepage": "https://github.com/Duskriver/dsh-opencode-go#readme",
+  "homepage": "https://github.com/oleenwang/dsh-opencode-go#readme",
   "bugs": {
-    "url": "https://github.com/Duskriver/dsh-opencode-go/issues"
+    "url": "https://github.com/oleenwang/dsh-opencode-go/issues"
   },
   "engines": {
     "node": "^24.22.3 || >=26.13.1",

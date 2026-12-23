@@ -48,7 +48,7 @@ describe('DSH layout compatibility in built CSS modules', () => {
 
   it('wraps sidebar footer actions and keeps the quota card at its natural width beside other actions', () => {
     const { css, classes } = compileUsageModule('SidebarQuota.module.css')
-    expect(css).toContain(`div:has(>[data-slot="sidebar.footer.action"]>[data-plugin=dsh-opencode-go] .${classes.sidebarRoot}){flex-wrap:wrap;row-gap:4px}`)
-    expect(css).toContain(`[data-slot="sidebar.footer.action"] [data-plugin=dsh-opencode-go]>.${classes.sidebarRoot}{flex:none}`)
+    expect(css).toContain(`div:has(>[data-slot="sidebar.footer.action"]>[data-plugin="@oleenwang/dsh-opencode-go"] .${classes.sidebarRoot}){flex-wrap:wrap;row-gap:4px}`)
+    expect(css).toContain(`[data-slot="sidebar.footer.action"] [data-plugin="@oleenwang/dsh-opencode-go"]>.${classes.sidebarRoot}{flex:none}`)
   })
 })

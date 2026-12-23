@@ -2,7 +2,7 @@
 
 [English](context-budget.en.md)
 
-本文说明 `dsh-opencode-go` 如何估算每次请求的提示词 token、计算 `max_tokens`，以及长会话在 DSH 修剪工具结果后为何可能撞上上游窗口上限；同时记录锚点修复（[issue #185](https://github.com/Duskriver/dsh-opencode-go/issues/185)）与长会话排障方法。
+本文说明 `dsh-opencode-go` 如何估算每次请求的提示词 token、计算 `max_tokens`，以及长会话在 DSH 修剪工具结果后为何可能撞上上游窗口上限；同时记录锚点修复（[issue #185](https://github.com/oleenwang/dsh-opencode-go/issues/185)）与长会话排障方法。
 
 ## 1. 两个数字：估算的提示词与剩余输出预算
 
@@ -89,4 +89,4 @@ HTTP 400 [400001] The request is invalid: request parameters are malformed. Plea
 
 - DeepSeek Harness 讨论 [#9434](https://github.com/deepseek-ai/deepseek-harness/discussions/9434)：`prompt_tokens + max_tokens > 2^20` 时上游 400 的独立复现与直接回放（同一请求体把 `max_tokens` 夹到剩余空间后返回 200）。
 - OpenCode 问题 [#50761](https://github.com/anomalyco/opencode/issues/50761)、[#43797](https://github.com/anomalyco/opencode/issues/43797)、[#43751](https://github.com/anomalyco/opencode/issues/43751)：OpenCode Go 路由相关的上下文/输出上限差异与 31 字节错误体。
-- 本仓库 issue [#185](https://github.com/Duskriver/dsh-opencode-go/issues/185)。
+- 本仓库 issue [#185](https://github.com/oleenwang/dsh-opencode-go/issues/185)。

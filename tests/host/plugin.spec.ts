@@ -669,7 +669,7 @@ describe("Loader composition", () => {
     const modules = new Map<string, unknown>([
       ['@deepseek-ai/dsh-llm', LlmRuntime],
       ['@deepseek-ai/dsh-credentials-local', LocalCredentialProvider],
-      ['dsh-opencode-go', OpencodeGo],
+      ['@oleenwang/dsh-opencode-go', OpencodeGo],
     ])
     ctx.loader.internal = {
       version: 'v2',
@@ -696,7 +696,7 @@ describe("Loader composition", () => {
       const gateway = await mockGateway({ status: 200, body: listingBody(fullLiveListing()) })
       const ctx = await loadComposition([
         "- name: '@deepseek-ai/dsh-llm'",
-        "- name: 'dsh-opencode-go'",
+        "- name: '@oleenwang/dsh-opencode-go'",
         '  config:',
         `    baseURL: ${gateway.url}`,
         '    accounts: [{ id: primary, name: Primary, apiKeyEnv: OPENCODE_API_KEY }]',
@@ -724,7 +724,7 @@ describe("Loader composition", () => {
       gateway.pushCompletions({ events: textEvents })
       const ctx = await loadComposition([
         "- name: '@deepseek-ai/dsh-llm'",
-        "- name: 'dsh-opencode-go'",
+        "- name: '@oleenwang/dsh-opencode-go'",
         '  config:',
         `    baseURL: ${gateway.url}`,
         '    accounts: [{ id: primary, name: Primary, apiKeyEnv: OPENCODE_API_KEY }]',
@@ -763,7 +763,7 @@ describe("Loader composition", () => {
       await writeFile(credPath, 'version: 1\nrefs:\n  OPENCODE_API_KEY: loader-key\n', { mode: 0o600 })
       const ctx = await loadComposition([
         "- name: '@deepseek-ai/dsh-llm'",
-        "- name: 'dsh-opencode-go'",
+        "- name: '@oleenwang/dsh-opencode-go'",
         '  config:',
         `    baseURL: ${gateway.url}`,
         '    accounts: [{ id: primary, name: Primary, apiKeyEnv: OPENCODE_API_KEY }]',

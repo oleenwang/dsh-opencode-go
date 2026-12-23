@@ -17,7 +17,7 @@ Use **OpenCode Go** models in [DeepSeek Harness (DSH)](https://github.com/deepse
 
 You'll need **DSH 0.3.x** (starting with 0.3.0-rc.1) and an **OpenCode Go API key**.
 
-1. Download [dsh-opencode-go-0.7.6.tgz](dsh-opencode-go-0.7.6.tgz). Leave it compressed.
+1. Download [oleenwang-dsh-opencode-go-0.7.7.tgz](oleenwang-dsh-opencode-go-0.7.7.tgz). Leave it compressed.
 2. In DSH Desktop, DSH Web or DS Bot, open **Plugins → Add plugin** and enter the full local path to the package. Select **Install → Enable now**, then fully restart the app or `dsh web`.
 3. Go to **Settings → OpenCode Go → General**, select **Add account**, and enter an account name and your API key.
 4. In a conversation, select a model under **DSH OpenCode Go**. The quota indicator should appear beside the composer.
@@ -48,8 +48,8 @@ For DSH installed via npm, use Node.js 24.22.3 or later in the 24.x series, or 2
 From the download directory, run the command for your profile.
 
 ```sh
-dsh plugin --profile web add ./dsh-opencode-go-0.7.6.tgz
-dsh plugin --profile headless add ./dsh-opencode-go-0.7.6.tgz
+dsh plugin --profile web add ./oleenwang-dsh-opencode-go-0.7.7.tgz
+dsh plugin --profile headless add ./oleenwang-dsh-opencode-go-0.7.7.tgz
 ```
 
 For Headless, follow the [account and default model example](examples/headless.patch.yml). If your old profile only sets `apiKeyEnv`, add an `accounts` entry as shown.
@@ -115,4 +115,4 @@ The mapping degrades on purpose: known upstream refusals (a missing credential, 
 
 - [Context budget and replay usage](docs/context-budget.en.md): how `max_tokens` is estimated and clamped from replayed usage, the post-pruning 400001 failure analysis, and long-session troubleshooting ([简体中文](docs/context-budget.zh.md)).
 
-[Releases](https://github.com/Duskriver/dsh-opencode-go/releases) · [Report an issue](https://github.com/Duskriver/dsh-opencode-go/issues) · [MIT license](LICENSE)
+[Releases](https://github.com/oleenwang/dsh-opencode-go/releases) · [Report an issue](https://github.com/oleenwang/dsh-opencode-go/issues) · [MIT license](LICENSE)

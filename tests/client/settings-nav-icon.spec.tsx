@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { installSettingsNavIcon } from '../../src/client/settings/NavIcon.tsx'
 import { SETTINGS_SECTION_ICON_SLOT } from '../../src/client/host-slots.ts'
 
-const STYLE_SELECTOR = 'style[data-plugin-css="dsh-opencode-go/settings-nav-icon"]'
+const STYLE_SELECTOR = 'style[data-plugin-css="@oleenwang/dsh-opencode-go/settings-nav-icon"]'
 
 function harness(options: { seat: boolean; lateSeat?: boolean }) {
   const registrations: Array<{ options: Record<string, unknown>; component: unknown }> = []

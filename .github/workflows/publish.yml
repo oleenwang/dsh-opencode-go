@@ -33,8 +33,8 @@ jobs:
             echo "::error::Publish requires the stable version tag matching package.json."
             exit 1
           fi
-          jq -e '.name == "dsh-opencode-go"' package.json
-          file="dsh-opencode-go-$version.tgz"
+          jq -e '.name == "@oleenwang/dsh-opencode-go"' package.json
+          file="oleenwang-dsh-opencode-go-$version.tgz"
           digest="sha256:$(sha256sum "$file" | cut -d ' ' -f 1)"
           gh api "repos/$GITHUB_REPOSITORY/releases/tags/v$version" |
             jq -e --arg file "$file" --arg digest "$digest" '
@@ -76,12 +76,12 @@ jobs:
         run: |
           set -euo pipefail
           version="${GITHUB_REF_NAME#v}"
-          file="dsh-opencode-go-$version.tgz"
+          file="oleenwang-dsh-opencode-go-$version.tgz"
           # Only a successful version list can establish that a version is absent.
-          versions="$(npm view dsh-opencode-go versions --json --prefer-online)"
+          versions="$(npm view @oleenwang/dsh-opencode-go versions --json --prefer-online)"
           jq -e 'type == "array" and length > 0 and all(.[]; type == "string")' <<< "$versions"
           if jq -e --arg v "$version" 'index($v) != null' <<< "$versions"; then
-            integrity="$(npm view "dsh-opencode-go@$version" dist.integrity --prefer-online)"
+            integrity="$(npm view "@oleenwang/dsh-opencode-go@$version" dist.integrity --prefer-online)"
             [[ "$integrity" == "sha512-$(openssl dgst -sha512 -binary "$file" | openssl base64 -A)" ]] || {
               echo "::error::The published tarball differs from $file"
               exit 1

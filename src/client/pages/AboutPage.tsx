@@ -7,7 +7,7 @@ import { formatDateTime } from '../format.ts'
 import { useAnalyticsReady } from '../usage/analytics-data.ts'
 import type { PageViewProps } from './types.ts'
 
-const REPO_URL = 'https://github.com/Duskriver/dsh-opencode-go'
+const REPO_URL = 'https://github.com/oleenwang/dsh-opencode-go'
 const RELEASES_URL = `${REPO_URL}/releases`
 
 function redactEndpoint(raw: string): string {

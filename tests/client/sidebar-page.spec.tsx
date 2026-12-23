@@ -672,11 +672,11 @@ describe('console sub-pages', () => {
     expect(screen.getByText(en.aboutEntryValue)).toBeTruthy()
     expect(screen.getByText(CLIENT_BUILD_INFO.build)).toBeTruthy()
     expect(screen.getByRole('link', { name: en.aboutRepo }).getAttribute('href'))
-      .toBe('https://github.com/Duskriver/dsh-opencode-go')
+      .toBe('https://github.com/oleenwang/dsh-opencode-go')
     expect(screen.getByRole('link', { name: en.aboutDocs }).getAttribute('href'))
-      .toBe('https://github.com/Duskriver/dsh-opencode-go/blob/main/README.en.md')
+      .toBe('https://github.com/oleenwang/dsh-opencode-go/blob/main/README.en.md')
     expect(screen.getByRole('link', { name: en.aboutReleases }).getAttribute('href'))
-      .toBe('https://github.com/Duskriver/dsh-opencode-go/releases')
+      .toBe('https://github.com/oleenwang/dsh-opencode-go/releases')
     expect(screen.getByText(en.pageStatusOn)).toBeTruthy()
     expect(screen.getAllByText(en.aboutOk)).toHaveLength(1)
     expect(screen.getByText(en.aboutNa)).toBeTruthy()
@@ -687,7 +687,7 @@ describe('console sub-pages', () => {
   it('opens the Chinese README for Chinese locales', () => {
     render(<AboutPage {...pagePropsOf()} locale="zh-CN" />)
     expect(screen.getByRole('link', { name: en.aboutDocs }).getAttribute('href'))
-      .toBe('https://github.com/Duskriver/dsh-opencode-go/blob/main/README.md')
+      .toBe('https://github.com/oleenwang/dsh-opencode-go/blob/main/README.md')
   })
 
   it('reports unavailable diagnostics on a bare host', () => {

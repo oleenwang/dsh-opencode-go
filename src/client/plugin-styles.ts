@@ -1,4 +1,4 @@
-const PLUGIN_NAME = 'dsh-opencode-go'
+const PLUGIN_NAME = '@oleenwang/dsh-opencode-go'
 const INSTANCE_ID = Math.random().toString(36).slice(2, 10)
 
 const registeredStyles = new Map<string, string>()

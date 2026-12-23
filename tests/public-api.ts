@@ -3,8 +3,8 @@ import type { Context } from '@deepseek-ai/cordis'
 import {
   Config, PlainConfig, NS, inject, name, apply, PROVIDER_ID, DISPLAY_NAME, DEFAULT_BASE_URL,
   assertBaseURL, assertProxyURL, type OpencodeGoConfig,
-} from 'dsh-opencode-go'
-import type { OpencodeGoSettings, PageTab, setPageTab } from 'dsh-opencode-go/client'
+} from '@oleenwang/dsh-opencode-go'
+import type { OpencodeGoSettings, PageTab, setPageTab } from '@oleenwang/dsh-opencode-go/client'
 
 const config: OpencodeGoConfig = PlainConfig({
   accounts: [{ id: 'test', name: 'Test', apiKeyEnv: 'GO_TEST_KEY' }],

@@ -103,7 +103,7 @@ jobs:
           node-version-file: dsh-opencode-go/.nvmrc
           cache: npm
           cache-dependency-path: dsh-opencode-go/package-lock.json
-      - run: npm run check:install:pnpm -- "./dsh-opencode-go-$(node -p "require('./package.json').version").tgz"
+      - run: npm run check:install:pnpm -- "./oleenwang-dsh-opencode-go-$(node -p "require('./package.json').version").tgz"
 
   installed-dsh:
     needs: reuse
@@ -136,7 +136,7 @@ jobs:
           set -euo pipefail
           consumer="$(mktemp -d)"
           echo "CONSUMER=$consumer" >> "$GITHUB_ENV"
-          tarball="$PWD/dsh-opencode-go-$(node -p "require('./package.json').version").tgz"
+          tarball="$PWD/oleenwang-dsh-opencode-go-$(node -p "require('./package.json').version").tgz"
           cd "$consumer"
           npm init -y > /dev/null
           npm install --save-exact --no-audit --no-fund --ignore-scripts --strict-peer-deps \

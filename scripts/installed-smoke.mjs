@@ -9,7 +9,7 @@ import { once } from 'node:events'
 
 const consumer = resolve(process.argv[2] ?? '.')
 const require = createRequire(resolve(consumer, 'package.json'))
-const entry = require.resolve('dsh-opencode-go')
+const entry = require.resolve('@oleenwang/dsh-opencode-go')
 const fromPlugin = createRequire(entry)
 const load = id => import(pathToFileURL(fromPlugin.resolve(id)).href)
 const { Context } = await load('@deepseek-ai/cordis')
@@ -56,7 +56,7 @@ try {
   await ctx.loader.create({ name: '@deepseek-ai/dsh-llm' })
   const accounts = [{ id: 'smoke', name: 'Smoke', apiKeyEnv: 'OPENCODE_GO_INSTALL_TEST_KEY' }]
   const adapterId = await ctx.loader.create({
-    name: 'dsh-opencode-go',
+    name: '@oleenwang/dsh-opencode-go',
     config: { accounts, baseURL: `http://127.0.0.1:${server.address().port}`, streamIdleTimeoutMs: 5000 },
   })
   await ctx.loader.await()

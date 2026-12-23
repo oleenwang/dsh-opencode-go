@@ -48,7 +48,7 @@ if (online.length === 0) {
   process.exit(1)
 }
 
-const remotePath = process.argv[2] || '/sdcard/Download/dsh-opencode-go.tgz'
+const remotePath = process.argv[2] || '/sdcard/Download/oleenwang-dsh-opencode-go.tgz'
 console.log(`Pushing ${tarball} -> ${remotePath} via ${adb} ...`)
 execFileSync(adb, ['push', tarball, remotePath], { stdio: 'inherit' })
 console.log(`Done. In DSH Go: Plugins -> Add plugin -> Local path -> ${remotePath}`)

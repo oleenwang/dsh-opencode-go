@@ -49,13 +49,33 @@ jobs:
         os: [ubuntu-latest, windows-latest]
         node: &node-versions ['24.22.3', '26.15.1']
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: dsh-opencode-go
     steps:
+      # 共享套件 dsh-provider-kit 必须以“兄弟目录”出现：本仓库通过
+      # `file:../dsh-provider-kit` 依赖它，`npm ci` 需要这个相对路径真实存在。
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: dsh-provider-kit
+          repository: oleenwang/dsh-provider-kit
+          ref: main
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: dsh-opencode-go
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
         with:
           node-version: ${{ matrix.node }}
           cache: npm
+          cache-dependency-path: dsh-opencode-go/package-lock.json
+      # 套件必须先构建：它的入口全部指向 lib/，而 lib/ 不在 git 树里。
+      - name: Install the shared provider kit
+        working-directory: dsh-provider-kit
+        run: npm ci
+      - name: Build the shared provider kit
+        working-directory: dsh-provider-kit
+        run: npm run build
       - run: npm ci --strict-peer-deps
       # npm ci runs prepare, which builds lib/ once for this platform.
       - run: npm run verify:built
@@ -67,12 +87,19 @@ jobs:
     if: ${{ !cancelled() && needs.reuse.outputs.run_id == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: dsh-opencode-go
     steps:
+      # 这个作业只消费已提交的 tarball，不需要依赖树，也就不需要共享套件。
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: dsh-opencode-go
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
         with:
           node-version-file: .nvmrc
           cache: npm
+          cache-dependency-path: dsh-opencode-go/package-lock.json
       - run: npm run check:install:pnpm -- "./dsh-opencode-go-$(node -p "require('./package.json').version").tgz"
 
   installed-dsh:
@@ -87,12 +114,20 @@ jobs:
       DSH_VERSION: ${{ matrix.dsh }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: dsh-opencode-go
     steps:
+      # 这里消费的是已提交的 tarball 与源码，依赖树装在临时消费者目录里，
+      # 所以共享套件不是这个作业的前提。
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: dsh-opencode-go
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
         with:
           node-version: ${{ matrix.node }}
           cache: npm
+          cache-dependency-path: dsh-opencode-go/package-lock.json
       - name: Install the packed plugin with DSH ${{ matrix.dsh }} into a temporary consumer
         run: |
           set -euo pipefail

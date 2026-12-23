@@ -8,12 +8,19 @@ import { promisify } from 'node:util'
 
 const exec = promisify(execFile)
 const root = fileURLToPath(new URL('../', import.meta.url))
-const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm'
+// Windows cannot execute a `.cmd` file directly (`CreateProcess` needs a real
+// executable), so `execFile('npm.cmd', …)` dies with EINVAL before npm starts.
+// Prefer the npm CLI entry point that npm itself exports, and fall back to
+// `cmd.exe` through the shell on Windows.
+const npmExecPath = process.env.npm_execpath
+const npmCommand = npmExecPath ? process.execPath : (process.platform === 'win32' ? 'npm.cmd' : 'npm')
+const npmArgs = npmExecPath ? [npmExecPath] : []
+const npmShell = !npmExecPath && process.platform === 'win32'
 const scratch = await realpath(await mkdtemp(join(tmpdir(), 'dsh-opencode-go-pnpm-')))
 
 async function run(command, args, cwd, env = process.env, quiet = false) {
   try {
-    const { stdout, stderr } = await exec(command, args, { cwd, env, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })
+    const { stdout, stderr } = await exec(command, args, { cwd, env, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024, shell: npmShell })
     if (!quiet && stdout) process.stdout.write(stdout)
     if (!quiet && stderr) process.stderr.write(stderr)
     return stdout
@@ -24,8 +31,13 @@ async function run(command, args, cwd, env = process.env, quiet = false) {
   }
 }
 
+/** Run npm with the platform-appropriate entry point. */
+function runNpm(args, cwd, env = process.env, quiet = false) {
+  return run(npmCommand, [...npmArgs, ...args], cwd, env, quiet)
+}
+
 async function pack() {
-  const packed = await run(npm, ['pack', '--ignore-scripts', '--json', '--pack-destination', scratch], root, process.env, true)
+  const packed = await runNpm(['pack', '--ignore-scripts', '--json', '--pack-destination', scratch], root, process.env, true)
   const parsed = JSON.parse(packed)
   const entry = Array.isArray(parsed) ? parsed[0] : parsed[Object.keys(parsed)[0]]
   assert.ok(entry?.filename, 'npm pack did not return a tarball filename')
@@ -43,7 +55,7 @@ try {
   await writeFile(join(consumer, 'package.json'), JSON.stringify({ name: 'dsh-opencode-go-pnpm-check', private: true }))
 
   const env = { ...process.env, XDG_CONFIG_HOME: config, NPM_CONFIG_USERCONFIG: userConfig }
-  await run(npm, [
+  await runNpm([
     'exec', '--yes', '--package=pnpm@11.28.5', '--', 'pnpm', 'add',
     '--config.strict-dep-builds=true', '--config.auto-install-peers=false',
     '--config.strict-peer-dependencies=false', '--store-dir', join(scratch, 'store'), tarball,

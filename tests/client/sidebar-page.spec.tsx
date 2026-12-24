@@ -40,6 +40,8 @@ describe('console page foundation', () => {
     }
     expect(CLIENT_BUILD_INFO.packageName).toBe(manifest.name)
     expect(CLIENT_BUILD_INFO.version).toBe(manifest.version)
+    // The About page shows one branch per line, so every declared branch must
+    // appear in the client build facts.
     expect(CLIENT_BUILD_INFO.supportedHosts).toBe(manifest.engines.dsh.replaceAll(' || ', ' / '))
   })
 
